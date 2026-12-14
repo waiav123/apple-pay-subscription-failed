@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apple Pay Subscription Payment Failed: The Wallet Is Not the Payer</title>
+<meta name="description" content="Apple Pay is a wallet that hands a token to someone else, so a failed Apple Pay subscription has two possible owners and two possible retry buttons. This page separates App Store billing from web checkout and marks which timing figures Apple actually publishes.">
+<link rel="canonical" href="https://waiav123.github.io/apple-pay-subscription-failed/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Apple Pay Subscription Payment Failed: The Wallet Is Not the Payer">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why did an Apple Pay subscription payment fail if the card works elsewhere?","acceptedAnswer":{"@type":"Answer","text":"Apple Pay sends a device-specific token instead of the card number, and that token can be suspended, expire after a device change, or be refused by the issuer while the physical card is perfectly fine. The failure belongs to the token, not the card. That is why the same card succeeds elsewhere and fails here, and why replacing the card does not help."}},
+{"@type":"Question","name":"Who do I contact when an Apple Pay subscription fails?","acceptedAnswer":{"@type":"Answer","text":"It depends which shape of Apple Pay was used. If the subscription was bought inside an app, Apple holds the billing relationship and the merchant cannot change anything. If Apple Pay was used on a website, the merchant holds the relationship and Apple only supplied the token. The receipt tells you which one you are in."}},
+{"@type":"Question","name":"Is there a retry button for a failed Apple Pay subscription?","acceptedAnswer":{"@type":"Answer","text":"There are three different things called retry and only one of them exists in each case: the merchant retrying the charge, Apple retrying the subscription renewal, and you re-running the checkout. Which one applies is decided by who holds the billing relationship, not by which button is visible on the screen."}},
+{"@type":"Question","name":"Does Apple publish how many times a renewal is retried?","acceptedAnswer":{"@type":"Answer","text":"Apple's subscription documentation describes that a renewal can fail and that the subscription enters a billing retry state, but it does not publish a retry count or an interval on the public pages. Any specific number quoted on a third-party site is an observation, not a published figure."}},
+{"@type":"Question","name":"Will removing and re-adding the card in Wallet fix it?","acceptedAnswer":{"@type":"Answer","text":"Sometimes, because re-adding creates a new token with a new identifier, which sidesteps a suspended one. It is not a repair of the old token and it does not change the issuer's decision. If the issuer refused the transaction, the new token is refused for the same reason."}}
+]}
+</script>
+<style>
+:root{--ink:#1a1a1a;--muted:#666;--line:#e3e3e3;--accent:#0f5c4d;--bg:#fbfaf7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.02em}
+nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.35;margin:32px 0 10px}
+h2{font-size:1.2rem;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:22px 0 8px}
+.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
+.lead{font-size:1.05rem}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f3f1eb;font-weight:600}
+code{background:#efeee9;padding:1px 5px;border-radius:3px;font-size:13px}
+ul,ol{padding-left:22px}
+li{margin:6px 0}
+.callout{border-left:3px solid var(--accent);background:#fff;padding:12px 16px;margin:24px 0;font-size:14px}
+footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;color:var(--muted);font-size:13px;background:#fff}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">Payment Error Notes</a>
+    <nav>
+      <a href="#shapes">Two shapes</a>
+      <a href="#token">The token</a>
+      <a href="#retry">Three retries</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Apple Pay subscription payment failed: the wallet is not the payer</h1>
+  <p class="meta">Checked 15 December 2026 · about 1,900 words · 10 minute read</p>
+
+  <p class="lead">Apple Pay never pays for anything. It hands a token to somebody else and that somebody does the charging. So when an Apple Pay subscription fails, there are two possible owners of the failure and two possible retry buttons, and the screen you are looking at does not tell you which one you have. This page does.</p>
+
+  <p>It matters because the two cases have opposite answers. In one, the merchant has no authority over your subscription at all and any message to their support is wasted. In the other, Apple never had the billing relationship and the Wallet app will show you nothing useful. Getting this wrong is the reason people spend an evening resetting a card that was never the problem.</p>
+
+  <p>Documentation only. No cards, no accounts, no services are sold or brokered here.</p>
+
+  <h2 id="shapes">Two shapes of Apple Pay, and they behave differently</h2>
+
+  <p>The same logo appears in both, and the receipt looks similar. What differs is who is named as the seller, and that single field decides everything downstream.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Where the failure appears</th>
+        <th>Which shape it is</th>
+        <th>Who holds the billing relationship</th>
+        <th>Who can retry</th>
+        <th>Timing published</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>App Store subscription screen, with a renewal notice</td>
+        <td>In-app purchase, Apple bills you</td>
+        <td>Apple</td>
+        <td>Apple, through its billing retry state</td>
+        <td>Failure described; count and interval not published</td>
+      </tr>
+      <tr>
+        <td>Website checkout, Apple Pay button, merchant invoice later</td>
+        <td>Web checkout, the merchant bills you</td>
+        <td>The merchant</td>
+        <td>The merchant, from its own invoice</td>
+        <td>Merchant's own policy, varies</td>
+      </tr>
+      <tr>
+        <td>Inside a merchant's own app, Apple Pay sheet appears</td>
+        <td>Merchant-billed, Apple supplies the token</td>
+        <td>The merchant</td>
+        <td>The merchant</td>
+        <td>Merchant's own policy</td>
+      </tr>
+      <tr>
+        <td>Wallet shows the card as expired or removed, no invoice anywhere</td>
+        <td>Credential problem, no charge attempted</td>
+        <td>Nobody yet</td>
+        <td>You, by fixing the credential</td>
+        <td>Not applicable</td>
+      </tr>
+      <tr>
+        <td>Charge exists but Apple shows no subscription</td>
+        <td>Shape mismatch: Apple Pay was only the token</td>
+        <td>The merchant</td>
+        <td>The merchant</td>
+        <td>Merchant's own policy</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>The diagnostic is the receipt, not the interface. Look at the seller name on the confirmation email. If it names Apple, you are in row one and the merchant genuinely cannot help. If it names the product or the company, you are in row two or three and Apple cannot help. Row five is the case that generates most of the confusion, because the user remembers tapping an Apple Pay button and concludes Apple owns the charge.</p>
+
+  <h2 id="token">Why the card is usually innocent</h2>
+
+  <p>Apple Pay does not transmit your card number. It transmits a device account number, a token that exists only for that device and that card. Three things can be wrong with a token while the card behind it is entirely healthy.</p>
+
+  <ul>
+    <li><strong>Suspended.</strong> A token can be suspended after a device change, a restore from backup, or a security event. The card still works in a shop; the token no longer completes online.</li>
+    <li><strong>Refused by the issuer at the token level.</strong> Issuers apply their own rules to tokenised transactions, and those rules are not identical to the rules applied to the card number. A card allowed for online payments can still have its token refused.</li>
+    <li><strong>Device-bound and gone.</strong> A token belongs to a device. A new phone means a new token, and a subscription that pointed at the old one has nothing to charge.</li>
+  </ul>
+
+  <p>This is why the standard advice to try another card produces such mixed results. A new card gets a new token, so if the old token was suspended the result changes and the advice appears to work. If the issuer refused at the token level, the new card gets the same refusal and the advice fails. Same fix, opposite outcomes, because the two failures are different failures.</p>
+
+  <div class="callout">
+    The one test that separates them: remove the card from Wallet, add it again, and check whether the token identifier changed. A new identifier means the old one was the problem. The same identifier means the issuer is refusing and nothing about the wallet will change that.
+  </div>
+
+  <h2 id="retry">Three different things are called retry</h2>
+
+  <p>Every article on this query says "retry the payment", which is unhelpful because three separate mechanisms carry that name and only one of them exists in your case.</p>
+
+  <h3>Merchant retry</h3>
+
+  <p>The business attempts the charge again against the same token. This exists only where the merchant owns the billing relationship. It is bounded by the merchant's own retry policy, which it does not publish, and by the issuer's tolerance for repeated attempts on the same token, which is also unpublished.</p>
+
+  <h3>Apple's billing retry</h3>
+
+  <p>For App Store subscriptions, Apple attempts renewal again on its own schedule while the subscription sits in a billing retry state. The public documentation describes the state and the fact that access can continue during it, but does not publish how many attempts occur or how far apart they are spaced. What it does publish is the place you can look: the subscription screen, where the state is visible.</p>
+
+  <h3>Your retry</h3>
+
+  <p>Re-running the checkout yourself, which creates a new authorisation rather than repairing the old one. This is the only one you control directly, and the only one that risks a duplicate charge if the previous attempt was actually captured and only the confirmation failed. Check for an existing invoice before doing this.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Claim you may have read</th>
+        <th>Where it comes from</th>
+        <th>Is there an official statement</th>
+        <th>Can you rely on it</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Apple retries a failed renewal three times</td>
+        <td>Third-party blogs, repeated without a source</td>
+        <td>No published count</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>You have 30 days before the subscription lapses</td>
+        <td>Community observation, sometimes accurate for one product</td>
+        <td>No published window length</td>
+        <td>Not as a general rule</td>
+      </tr>
+      <tr>
+        <td>Removing the card and adding it back fixes it</td>
+        <td>Genuinely works when the token was suspended</td>
+        <td>Not stated as a fix, but consistent with how tokens work</td>
+        <td>Yes, as a test rather than a repair</td>
+      </tr>
+      <tr>
+        <td>Apple Pay failures are the bank's fault</td>
+        <td>Support deflection in both directions</td>
+        <td>No</td>
+        <td>No, it depends on which layer emitted the refusal</td>
+      </tr>
+      <tr>
+        <td>Deleting the app and reinstalling clears the error</td>
+        <td>Forum advice for unrelated session bugs</td>
+        <td>No</td>
+        <td>No. It does not touch a billing record</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>What to do in the first ten minutes</h2>
+
+  <p>The order below follows the ownership split rather than the interface, which is why it can feel backwards. It is arranged so that each step either produces a fact or eliminates a whole branch.</p>
+
+  <ol>
+    <li><strong>Find the receipt and read the seller.</strong> Apple means Apple owns it; anything else means the merchant does. This one step decides whether the next three steps are relevant at all.</li>
+    <li><strong>Open the subscription list, not the payment method screen.</strong> The subscription list shows state: active, in billing retry, expired. The payment screen shows only which card exists, which is almost never the question.</li>
+    <li><strong>Check whether an invoice already exists for this period.</strong> If it does and it is paid, stop. A second attempt creates a duplicate authorisation rather than a repair.</li>
+    <li><strong>Only if the invoice is unpaid, touch the credential.</strong> Remove and re-add the card to force a new token, and note whether the token identifier changed.</li>
+    <li><strong>If the token changed and it still fails, the issuer is refusing.</strong> At that point the wallet, the app and the merchant are all out of options, and the only remaining variable is a card from a different issuer.</li>
+  </ol>
+
+  <h2 id="faq">Frequently asked</h2>
+
+  <h3>Can an Apple Pay subscription fail without any notification?</h3>
+
+  <p>Yes, and it depends on which shape you are in. Apple sends renewal notices for App Store subscriptions and will surface a problem in the subscription screen. A merchant-billed subscription that simply stopped renewing may produce nothing at all, because from the merchant's side the card was simply not charged and there may be no failure event worth emailing about.</p>
+
+  <h3>Does a Hide My Email address matter here?</h3>
+
+  <p>Not for payment, but it matters for the notice. If the receipt address is a relay that no longer forwards, you will miss the very email that would have told you which shape you are in. That is one of the ways this problem becomes invisible for weeks.</p>
+
+  <h3>Is this the same error as a 3-D Secure failure?</h3>
+
+  <p>No, though they can appear in sequence. Apple Pay performs its own device authentication with Face ID or a passcode, which is not the same mechanism as a bank challenge. A failure at the device authentication stage happens before any authorisation; a failure after it is a network or issuer response. The text on screen is the only clue which stage you reached.</p>
+
+  <h3>Will switching to a different payment method inside the app help?</h3>
+
+  <p>Only when the merchant owns the billing relationship, and only because a different method means a different token or a direct card charge. For an App Store subscription, changing the payment method updates what Apple will charge next, but it does not retroactively pay a renewal that already failed.</p>
+
+  <h3>Why does support keep asking whether I used Apple Pay or a card?</h3>
+
+  <p>Because that answer determines whether they have any authority. It sounds like a script, and for some teams it is, but it is also the one question that separates "we can fix this" from "we cannot touch this record".</p>
+
+  <h2>One line to take away</h2>
+
+  <p>Apple Pay supplies a token; somebody else does the billing. Find who is named on the receipt, and you have found both the owner of the failure and the only retry button that exists for it. Everything else, including replacing the card, is a test rather than a fix.</p>
+
+  <p>Related: <a href="https://waiav123.github.io/3ds-verify-failed/">3-D Secure verification failed</a> · <a href="https://waiav123.github.io/subscription-downgraded-to-free/">Plan downgraded to free</a> · <a href="https://waiav123.github.io/charged-but-not-activated/">Charged but not activated</a> · <a href="https://waiav123.github.io/currency-not-supported-card/">Currency not supported</a></p>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Payment Error Notes · Public documentation only. No accounts, no cards, no services are sold or brokered here.</p>
+  </div>
+</footer>
+
+</body>
+</html>
